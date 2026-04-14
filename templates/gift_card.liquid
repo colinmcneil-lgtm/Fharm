@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ shop.name }} Gift Card</title>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <style>
+      body { display:flex; align-items:center; justify-content:center; min-height:100vh; }
+      .gc { max-width: 520px; padding: 40px; background: var(--color-white); border-radius: var(--radius-card); text-align:center; }
+      .gc__card {
+        margin: 24px 0;
+        padding: 40px 24px;
+        background: var(--color-bluebird);
+        color: var(--color-cream);
+        border-radius: var(--radius-card);
+      }
+      .gc__code { font-family: 'Satoshi', monospace; font-size: 1.5rem; letter-spacing: 0.1em; word-break: break-all; }
+    </style>
+  </head>
+  <body>
+    <div class="gc">
+      <span class="eyebrow">{{ shop.name }}</span>
+      <h1>You got a gift card</h1>
+      <p>Redeem it at checkout, or keep it for a rainy herd day.</p>
+      <div class="gc__card">
+        <div style="font-size:3rem; font-weight:700; font-family:'Fraunces',serif;">{{ gift_card.balance | money }}</div>
+        <div class="gc__code">{{ gift_card.code }}</div>
+      </div>
+      <a href="{{ shop.url }}" class="btn">Shop with it</a>
+    </div>
+  </body>
+</html>

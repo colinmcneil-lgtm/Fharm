@@ -1,0 +1,22 @@
+<section class="section">
+  <div class="page-width" style="max-width: 720px;">
+    <header style="margin-bottom: 32px;">
+      <span class="eyebrow">Account</span>
+      <h1>{{ 'customer.addresses.title' | t }}</h1>
+    </header>
+
+    {%- paginate customer.addresses by 5 -%}
+      {%- for address in customer.addresses -%}
+        <div style="padding:20px; background:var(--color-white); border-radius: var(--radius-card); margin-bottom:16px;">
+          {%- if address == customer.default_address -%}
+            <span class="badge">{{ 'customer.addresses.default' | t }}</span>
+          {%- endif -%}
+          <p>{{ address | format_address }}</p>
+        </div>
+      {%- endfor -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+
+    <p><a href="{{ routes.account_url }}" class="btn btn--secondary">Back</a></p>
+  </div>
+</section>

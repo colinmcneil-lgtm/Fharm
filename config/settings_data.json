@@ -1,0 +1,40 @@
+{
+  "current": {
+    "color_bluebird": "#5C82C2",
+    "color_cream": "#F7E6C7",
+    "color_rose": "#D4756B",
+    "color_charcoal": "#262626",
+    "color_white": "#FFFFFF",
+    "color_button_bg": "#5C82C2",
+    "color_button_text": "#FFFFFF",
+    "heading_scale": 100,
+    "body_scale": 100,
+    "page_width": 1400,
+    "spacing_sections": 60,
+    "radius_card": 24,
+    "radius_button": 40,
+    "logo_width": 140,
+    "social_instagram": "",
+    "social_tiktok": "",
+    "social_twitter": "",
+    "social_youtube": ""
+  },
+  "presets": {
+    "Fharm default": {
+      "color_bluebird": "#5C82C2",
+      "color_cream": "#F7E6C7",
+      "color_rose": "#D4756B",
+      "color_charcoal": "#262626",
+      "color_white": "#FFFFFF",
+      "color_button_bg": "#5C82C2",
+      "color_button_text": "#FFFFFF",
+      "heading_scale": 100,
+      "body_scale": 100,
+      "page_width": 1400,
+      "spacing_sections": 60,
+      "radius_card": 24,
+      "radius_button": 40,
+      "logo_width": 140
+    }
+  }
+}

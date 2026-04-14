@@ -1,0 +1,36 @@
+<section class="section">
+  <div class="page-width">
+    <header style="margin-bottom: 32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div>
+        <span class="eyebrow">Account</span>
+        <h1 style="margin:0;">Hey, {{ customer.first_name | default: 'friend' }}.</h1>
+      </div>
+      <a href="{{ routes.account_logout_url }}" class="btn btn--secondary">{{ 'customer.account.logout' | t }}</a>
+    </header>
+
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap:40px;">
+      <div>
+        <h2>{{ 'customer.account.orders' | t }}</h2>
+        {%- if customer.orders.size > 0 -%}
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            {%- for order in customer.orders -%}
+              <a href="{{ order.customer_url }}" style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:12px; padding:20px; background:var(--color-white); border-radius: var(--radius-card);">
+                <div><strong>{{ order.name }}</strong></div>
+                <div>{{ order.created_at | date: '%b %e, %Y' }}</div>
+                <div>{{ order.financial_status }}</div>
+                <div style="text-align:right;">{{ order.total_price | money }}</div>
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <p>{{ 'customer.account.none' | t }}</p>
+        {%- endif -%}
+      </div>
+      <aside>
+        <h2>{{ 'customer.account.details' | t }}</h2>
+        <p>{{ customer.default_address | format_address }}</p>
+        <p><a href="{{ routes.account_addresses_url }}">{{ 'customer.account.view_addresses' | t }}</a></p>
+      </aside>
+    </div>
+  </div>
+</section>

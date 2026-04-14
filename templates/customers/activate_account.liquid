@@ -1,0 +1,25 @@
+<section class="section">
+  <div class="page-width" style="max-width: 480px;">
+    <header style="text-align:center; margin-bottom: 32px;">
+      <span class="eyebrow">Account</span>
+      <h1>Activate account</h1>
+    </header>
+    {%- form 'activate_customer_password' -%}
+      {%- if form.errors -%}
+        <p style="color: var(--color-rose);">{{ form.errors | default_errors }}</p>
+      {%- endif -%}
+      <div class="field" style="margin-bottom:16px;">
+        <label class="field__label" for="ActivatePassword">Password</label>
+        <input type="password" id="ActivatePassword" name="customer[password]" autocomplete="new-password" required>
+      </div>
+      <div class="field" style="margin-bottom:24px;">
+        <label class="field__label" for="ActivateConfirm">Confirm password</label>
+        <input type="password" id="ActivateConfirm" name="customer[password_confirmation]" autocomplete="new-password" required>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button type="submit" class="btn btn--full">Activate</button>
+        <button type="submit" name="decline" class="btn btn--secondary">Decline</button>
+      </div>
+    {%- endform -%}
+  </div>
+</section>

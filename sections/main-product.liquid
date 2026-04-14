@@ -1,0 +1,118 @@
+<section class="section">
+  <div class="page-width">
+    <div class="product" id="MainProduct-{{ section.id }}">
+      <div class="product__gallery">
+        <div class="product__media" data-product-media>
+          {%- if product.featured_media -%}
+            {{ product.featured_media | image_url: width: 1200 | image_tag:
+              width: 1200,
+              alt: product.featured_media.alt | default: product.title,
+              loading: 'eager',
+              sizes: '(min-width: 860px) 55vw, 100vw'
+            }}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="product__thumbs">
+            {%- for media in product.media -%}
+              <button type="button" class="product__thumb {% if forloop.first %}is-active{% endif %}" data-thumb data-media-url="{{ media | image_url: width: 1200 }}">
+                {{ media | image_url: width: 200 | image_tag: width: 200, alt: media.alt | default: product.title, loading: 'lazy' }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product__info">
+        {%- if product.vendor != blank -%}
+          <div class="product__vendor">{{ product.vendor }}</div>
+        {%- endif -%}
+        <h1 class="product__title">{{ product.title }}</h1>
+        <div class="product__price">
+          {% render 'price', product: product %}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product__description rte">{{ product.description }}</div>
+        {%- endif -%}
+
+        {%- form 'product', product, id: 'ProductForm', class: 'product-form' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+          {%- unless product.has_only_default_variant -%}
+            <div class="product-form__variants">
+              {%- for option in product.options_with_values -%}
+                <div class="variant-option">
+                  <span class="variant-option__label">{{ option.name }}</span>
+                  <div class="variant-option__values">
+                    {%- for value in option.values -%}
+                      <label class="variant-option__value">
+                        <input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                        {{ value }}
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          <div class="product-form__actions" style="display:flex; gap:14px; flex-wrap:wrap; align-items:center;">
+            <div class="quantity">
+              <button type="button" aria-label="Decrease" data-qty-minus>&minus;</button>
+              <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+              <button type="button" aria-label="Increase" data-qty-plus>+</button>
+            </div>
+            <button type="submit" name="add" class="btn btn--full" style="flex:1;" {% unless product.available %}disabled{% endunless %}>
+              {%- if product.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+        {%- endform -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div style="margin-top: 32px;">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'trust' -%}
+                  <div {{ block.shopify_attributes }} style="padding:14px 0; border-top:1px solid rgba(38,38,38,0.1); display:flex; gap:10px; align-items:center;">
+                    <strong>{{ block.settings.label }}:</strong>
+                    <span>{{ block.settings.value }}</span>
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust badge",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Sourcing" },
+        { "type": "text", "id": "value", "label": "Value", "default": "Pasture-fed, third-party tested" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "trust", "settings": { "label": "Sourcing", "value": "Pasture-fed, third-party tested" } },
+      { "type": "trust", "settings": { "label": "Shipping", "value": "Free over $75 \u00b7 Ships in 1\u20132 days" } },
+      { "type": "trust", "settings": { "label": "Returns", "value": "30-day herd guarantee" } }
+    ]
+  }
+}
+{% endschema %}

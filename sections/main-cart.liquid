@@ -1,0 +1,59 @@
+<section class="cart">
+  <div class="page-width">
+    <h1 style="text-align:center; margin-bottom:40px;">{{ 'cart.general.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <div class="cart__items">
+          {%- for item in cart.items -%}
+            <div class="cart__item">
+              <a href="{{ item.url }}" class="cart__item-media">
+                {%- if item.image -%}
+                  {{ item.image | image_url: width: 240 | image_tag: width: 240, alt: item.title, loading: 'lazy' }}
+                {%- endif -%}
+              </a>
+              <div class="cart__item-body">
+                <h3 class="cart__item-title">
+                  <a href="{{ item.url }}">{{ item.product.title }}</a>
+                </h3>
+                {%- unless item.product.has_only_default_variant -%}
+                  <div style="font-size:0.9rem; opacity:0.7;">{{ item.variant.title }}</div>
+                {%- endunless -%}
+                <div style="margin-top:8px;">{{ item.final_line_price | money }}</div>
+              </div>
+              <div class="quantity">
+                <a href="{{ item.url_to_remove }}" aria-label="Decrease">&minus;</a>
+                <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ item.quantity | plus: 1 }}" aria-label="Increase">+</a>
+              </div>
+              <a href="{{ item.url_to_remove }}" style="font-size:0.85rem; text-decoration:underline;">{{ 'cart.general.remove' | t }}</a>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="cart__footer">
+          <div>
+            <div class="cart__subtotal">{{ 'cart.general.subtotal' | t }}: {{ cart.total_price | money }}</div>
+            <p style="margin:6px 0 0; font-size:0.85rem; opacity:0.7;">{{ 'cart.general.shipping_at_checkout' | t }}</p>
+          </div>
+          <div style="display:flex; gap:12px;">
+            <button type="submit" name="update" class="btn btn--secondary">{{ 'cart.general.update' | t }}</button>
+            <button type="submit" name="checkout" class="btn">{{ 'cart.general.checkout' | t }}</button>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="empty-state">
+        <h2>{{ 'cart.general.empty' | t }}</h2>
+        <p><a href="{{ routes.root_url }}" class="btn">{{ 'cart.general.continue_shopping' | t }}</a></p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": []
+}
+{% endschema %}

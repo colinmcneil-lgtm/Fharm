@@ -1,0 +1,30 @@
+{%- comment -%}
+  Fharm product card
+  Accepts: product (required)
+{%- endcomment -%}
+
+<a href="{{ product.url }}" class="product-card">
+  <div class="product-card__media">
+    {%- if product.compare_at_price > product.price -%}
+      <span class="badge product-card__badge">Sale</span>
+    {%- elsif product.available == false -%}
+      <span class="badge badge--charcoal product-card__badge">Sold out</span>
+    {%- endif -%}
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 600 | image_tag:
+        width: 600,
+        alt: product.featured_image.alt | default: product.title,
+        loading: 'lazy',
+        sizes: '(min-width: 900px) 25vw, 50vw'
+      }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="product-card__body">
+    <h3 class="product-card__title">{{ product.title }}</h3>
+    <div class="product-card__price">
+      {% render 'price', product: product %}
+    </div>
+  </div>
+</a>

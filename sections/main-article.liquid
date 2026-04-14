@@ -1,0 +1,20 @@
+<article class="section">
+  <div class="page-width" style="max-width: 760px;">
+    <header style="text-align:center; margin-bottom:40px;">
+      <span class="eyebrow">{{ blog.title }}</span>
+      <h1>{{ article.title }}</h1>
+      <p style="opacity:0.7;">{{ 'blogs.article.by_author' | t: author: article.author }} &middot; {{ article.published_at | date: '%B %e, %Y' }}</p>
+    </header>
+    {%- if article.image -%}
+      <div style="margin-bottom:40px; border-radius: var(--radius-card); overflow:hidden;">
+        {{ article.image | image_url: width: 1400 | image_tag: alt: article.title, loading: 'eager' }}
+      </div>
+    {%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+    <p style="margin-top: 40px;"><a href="{{ blog.url }}" class="btn btn--secondary">{{ 'blogs.article.back_to_blog' | t: title: blog.title }}</a></p>
+  </div>
+</article>
+
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

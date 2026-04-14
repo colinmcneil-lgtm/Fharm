@@ -1,0 +1,29 @@
+<section class="section">
+  <div class="page-width">
+    <header style="text-align:center; margin-bottom: 40px;">
+      <span class="eyebrow">Shop</span>
+      <h1>All collections</h1>
+    </header>
+    <div class="collection-list">
+      {%- for collection in collections -%}
+        {%- if collection.handle != 'frontpage' -%}
+          <a href="{{ collection.url }}" class="collection-link">
+            {%- if collection.image != blank -%}
+              {{ collection.image | image_url: width: 700 | image_tag: alt: collection.title, loading: 'lazy' }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+            {%- endif -%}
+            <div class="collection-link__label">{{ collection.title }}</div>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "List collections",
+  "settings": []
+}
+{% endschema %}

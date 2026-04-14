@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Pasture-fed wellness",
+        "heading": "Feel good from <em>the ground up.</em>",
+        "subtitle": "Bovine collagen, grass-fed protein, and ridiculously honest supplements. Made on the farm. Made for the herd.",
+        "cta_primary_text": "Shop the herd",
+        "cta_secondary_text": "Our story"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Bestsellers",
+        "heading": "Herd favorites",
+        "products_to_show": 4,
+        "show_view_all": true
+      }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "Ingredients you can trust. Farming you can visit.",
+        "text": "<p>Fharm started the day we got tired of label-reading. Everything we make is sourced from regenerative pastures, small-batch processed, and tested for what matters. If we wouldn\u2019t feed it to our herd, we won\u2019t sell it to yours.</p>",
+        "cta_text": "Read more"
+      }
+    },
+    "collection-list": {
+      "type": "collection-list",
+      "settings": {
+        "eyebrow": "Shop",
+        "heading": "Explore the herd"
+      },
+      "blocks": {
+        "c1": { "type": "collection", "settings": { "label": "Collagen" } },
+        "c2": { "type": "collection", "settings": { "label": "Protein" } },
+        "c3": { "type": "collection", "settings": { "label": "Daily essentials" } }
+      },
+      "block_order": ["c1", "c2", "c3"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "eyebrow": "Herd approved",
+        "heading": "What the herd is saying"
+      },
+      "blocks": {
+        "t1": { "type": "testimonial", "settings": { "quote": "My joints finally stopped arguing with me. The collagen is unreal.", "author": "Jamie R.", "role": "Daily ritualist" } },
+        "t2": { "type": "testimonial", "settings": { "quote": "Honestly? The best tasting protein I\u2019ve had. Real vanilla, no chalk.", "author": "Priya S.", "role": "Runner" } },
+        "t3": { "type": "testimonial", "settings": { "quote": "Love how transparent they are about sourcing. It actually means something.", "author": "Sam K.", "role": "Nutrition nerd" } }
+      },
+      "block_order": ["t1", "t2", "t3"]
+    },
+    "rich-text": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "The Fharm promise",
+        "heading": "Real ingredients. Real herd.",
+        "text": "<p>No fillers, no lectures. Just good ingredients, transparently sourced, priced fair, and made to be part of your daily ritual.</p>"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Join the herd",
+        "heading": "Get 10% off your first order",
+        "subtext": "Occasional emails about new drops, ingredients, and farm life. No spam, ever."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured-collection",
+    "image-with-text",
+    "collection-list",
+    "testimonials",
+    "rich-text",
+    "newsletter"
+  ]
+}

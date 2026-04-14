@@ -1,0 +1,55 @@
+<header class="site-header" role="banner">
+  <div class="page-width site-header__inner">
+    <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }}">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: settings.logo_width | times: 2 | image_tag:
+          width: settings.logo_width,
+          alt: shop.name,
+          loading: 'eager'
+        }}
+      {%- else -%}
+        <span>FHARM</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="site-nav" id="SiteNav" aria-label="Primary">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="{{ routes.search_url }}" class="icon-btn" aria-label="{{ 'general.accessibility.search' | t }}">
+        {% render 'icon-search' %}
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="icon-btn" aria-label="Account">
+          {% render 'icon-account' %}
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="icon-btn" aria-label="{{ 'general.accessibility.cart' | t }}">
+        {% render 'icon-cart' %}
+        {%- if cart.item_count > 0 -%}
+          <span class="cart-count" aria-hidden="true">{{ cart.item_count }}</span>
+        {%- endif -%}
+      </a>
+      <button type="button" class="icon-btn mobile-toggle" data-mobile-toggle aria-controls="SiteNav" aria-expanded="false" aria-label="{{ 'general.accessibility.menu' | t }}">
+        {% render 'icon-menu' %}
+      </button>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

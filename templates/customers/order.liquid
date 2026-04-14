@@ -1,0 +1,42 @@
+<section class="section">
+  <div class="page-width">
+    <header style="margin-bottom: 32px;">
+      <span class="eyebrow">Order {{ order.name }}</span>
+      <h1>Order details</h1>
+      <p>Placed {{ order.created_at | date: '%B %e, %Y' }}</p>
+    </header>
+
+    <table style="width:100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="text-align:left; padding:12px 0;">Item</th>
+          <th style="text-align:right; padding:12px 0;">Qty</th>
+          <th style="text-align:right; padding:12px 0;">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for line in order.line_items -%}
+          <tr style="border-top: 1px solid rgba(38,38,38,0.1);">
+            <td style="padding:16px 0;">{{ line.title }}</td>
+            <td style="text-align:right;">{{ line.quantity }}</td>
+            <td style="text-align:right;">{{ line.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+      <tfoot>
+        <tr style="border-top: 2px dashed var(--color-charcoal);">
+          <td colspan="2" style="padding:16px 0;"><strong>{{ 'cart.general.subtotal' | t }}</strong></td>
+          <td style="text-align:right;">{{ order.subtotal_price | money }}</td>
+        </tr>
+        <tr>
+          <td colspan="2">Shipping</td>
+          <td style="text-align:right;">{{ order.shipping_price | money }}</td>
+        </tr>
+        <tr>
+          <td colspan="2"><strong>Total</strong></td>
+          <td style="text-align:right;"><strong>{{ order.total_price | money }}</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
