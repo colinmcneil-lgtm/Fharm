@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "page-hero": {
+      "type": "page-hero",
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "Wellness, raised the old-fashioned way.",
+        "subtext": "Fharm started on a real farm, with a simple grievance: supplement labels shouldn't require a chemistry degree. So we made our own — from pastures we can walk, in batches we can vouch for."
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "eyebrow": "How it started",
+        "heading": "We got tired of label-reading.",
+        "text": "<p>Every Fharm formula begins where good nutrition always has: healthy soil, healthy animals, and farmers who give a damn. We source from regenerative pastures, process in small batches, and test every single lot for what actually matters — purity, potency, and honesty.</p><p>No proprietary blends. No pixie-dusted ingredient lists. Just the good stuff, at doses that do something.</p>",
+        "cta_text": "Shop the herd",
+        "reverse": false
+      }
+    },
+    "values": {
+      "type": "values",
+      "settings": {
+        "eyebrow": "What we stand for",
+        "heading": "The Fharm way"
+      },
+      "blocks": {
+        "v1": { "type": "value", "settings": { "illustration": "illustration-gardening-cow", "title": "Grown, not engineered", "text": "Single-source ingredients from regenerative pastures. Nothing synthetic hiding in the fine print." } },
+        "v2": { "type": "value", "settings": { "illustration": "illustration-reading-rooster", "title": "Tested and transparent", "text": "Every batch is third-party tested. Certificates of analysis published for the whole herd to read." } },
+        "v3": { "type": "value", "settings": { "illustration": "illustration-goat", "title": "Rituals, not chores", "text": "Formulas that taste good and mix clean, so your daily scoop is the easiest habit you keep." } }
+      },
+      "block_order": ["v1", "v2", "v3"]
+    },
+    "promise": {
+      "type": "rich-text",
+      "settings": {
+        "eyebrow": "The Fharm promise",
+        "heading": "If we wouldn't feed it to our herd, we won't sell it to yours.",
+        "text": "<p>That's the whole policy. It fits on a feed bag, and it governs everything from sourcing to shipping.</p>"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Join the herd",
+        "heading": "Get 10% off your first order",
+        "subtext": "Occasional emails about new drops, ingredients, and farm life. No spam, ever."
+      }
+    }
+  },
+  "order": ["page-hero", "story", "values", "promise", "newsletter"]
+}

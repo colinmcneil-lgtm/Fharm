@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" width="280" height="80" role="img" aria-label="Fharm">
-  <g fill="none" stroke="#F7E6C7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <g fill="none" stroke="#F9E5C2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="40" cy="40" r="28"/>
     <path d="M24 34h32"/>
     <path d="M22 44h36"/>
     <path d="M26 54h28"/>
   </g>
-  <text x="82" y="55" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="44" fill="#F7E6C7" letter-spacing="-1">FHARM</text>
+  <text x="82" y="55" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="44" fill="#F9E5C2" letter-spacing="-1">FHARM</text>
 </svg>

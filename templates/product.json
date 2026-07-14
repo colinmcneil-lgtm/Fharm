@@ -5,9 +5,12 @@
       "blocks": {
         "trust-1": { "type": "trust", "settings": { "label": "Sourcing", "value": "Pasture-fed, third-party tested" } },
         "trust-2": { "type": "trust", "settings": { "label": "Shipping", "value": "Free over $75 \u00b7 Ships in 1\u20132 days" } },
-        "trust-3": { "type": "trust", "settings": { "label": "Returns", "value": "30-day herd guarantee" } }
+        "trust-3": { "type": "trust", "settings": { "label": "Returns", "value": "30-day herd guarantee" } },
+        "tab-ingredients": { "type": "info_tab", "settings": { "heading": "Ingredients", "metafield_key": "ingredients", "content": "<p>One ingredient, honestly labeled. See the product description for the full list — no proprietary blends, ever.</p>", "open_by_default": false } },
+        "tab-nutrition": { "type": "info_tab", "settings": { "heading": "Nutrition facts", "metafield_key": "nutrition_facts", "content": "<p>Full nutrition panel printed on every pouch and published on each batch's certificate of analysis.</p>", "open_by_default": false } },
+        "tab-how-to-use": { "type": "info_tab", "settings": { "heading": "How to use", "metafield_key": "how_to_use", "content": "<p>One scoop daily in coffee, smoothies, oats, or water. Stir, sip, get on with your day.</p>", "open_by_default": false } }
       },
-      "block_order": ["trust-1", "trust-2", "trust-3"]
+      "block_order": ["trust-1", "trust-2", "trust-3", "tab-ingredients", "tab-nutrition", "tab-how-to-use"]
     },
     "featured-collection": {
       "type": "featured-collection",

@@ -28,6 +28,19 @@
         "cta_text": "Read more"
       }
     },
+    "values": {
+      "type": "values",
+      "settings": {
+        "eyebrow": "Why Fharm",
+        "heading": "Wellness with its boots on"
+      },
+      "blocks": {
+        "v1": { "type": "value", "settings": { "illustration": "illustration-gardening-cow", "title": "Grown, not engineered", "text": "Single-source ingredients from regenerative pastures. Nothing synthetic hiding in the fine print." } },
+        "v2": { "type": "value", "settings": { "illustration": "illustration-reading-rooster", "title": "Tested and transparent", "text": "Every batch is third-party tested. Certificates of analysis published for the whole herd to read." } },
+        "v3": { "type": "value", "settings": { "illustration": "illustration-goat", "title": "Rituals, not chores", "text": "Formulas that taste good and mix clean, so your daily scoop is the easiest habit you keep." } }
+      },
+      "block_order": ["v1", "v2", "v3"]
+    },
     "collection-list": {
       "type": "collection-list",
       "settings": {
@@ -75,6 +88,7 @@
     "hero",
     "featured-collection",
     "image-with-text",
+    "values",
     "collection-list",
     "testimonials",
     "rich-text",

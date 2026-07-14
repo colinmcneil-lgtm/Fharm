@@ -1,7 +1,7 @@
 {
   "current": {
     "color_bluebird": "#5C82C2",
-    "color_cream": "#F7E6C7",
+    "color_cream": "#F9E5C2",
     "color_rose": "#D4756B",
     "color_charcoal": "#262626",
     "color_white": "#FFFFFF",
@@ -22,7 +22,7 @@
   "presets": {
     "Fharm default": {
       "color_bluebird": "#5C82C2",
-      "color_cream": "#F7E6C7",
+      "color_cream": "#F9E5C2",
       "color_rose": "#D4756B",
       "color_charcoal": "#262626",
       "color_white": "#FFFFFF",

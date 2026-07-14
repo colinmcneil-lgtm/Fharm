@@ -18,7 +18,7 @@
           {%- endif -%}
         </div>
       </div>
-      <div class="hero__media {% if section.settings.image == blank %}hero__media--placeholder{% endif %}">
+      <div class="hero__media {% if section.settings.image == blank %}hero__media--illustration{% endif %}">
         {%- if section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 900 | image_tag:
             width: 900,
@@ -27,14 +27,7 @@
             sizes: '(min-width: 860px) 45vw, 100vw'
           }}
         {%- else -%}
-          <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M80 160c0-40 30-80 120-80s120 40 120 80v200c0 40-40 60-120 60s-120-20-120-60V160z" fill="#F7E6C7" opacity="0.22"/>
-            <circle cx="155" cy="200" r="14" fill="#F7E6C7"/>
-            <circle cx="245" cy="200" r="14" fill="#F7E6C7"/>
-            <path d="M160 280c20 25 60 25 80 0" stroke="#F7E6C7" stroke-width="8" stroke-linecap="round" fill="none"/>
-            <path d="M120 140c-15-20-35-20-50 0" stroke="#F7E6C7" stroke-width="10" stroke-linecap="round" fill="none"/>
-            <path d="M280 140c15-20 35-20 50 0" stroke="#F7E6C7" stroke-width="10" stroke-linecap="round" fill="none"/>
-          </svg>
+          <img src="{{ 'illustration-gardening-cow.png' | asset_url }}" alt="" width="705" height="1091" loading="eager">
         {%- endif -%}
       </div>
     </div>

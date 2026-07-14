@@ -162,5 +162,17 @@
       "submit": "Submit",
       "cancel": "Cancel"
     }
+  },
+  "templates": {
+    "contact": {
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "subject": "Subject",
+        "message": "Message",
+        "send": "Send message",
+        "error_heading": "Please fix the following and try again:"
+      }
+    }
   }
 }

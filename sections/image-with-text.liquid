@@ -1,7 +1,7 @@
 <section class="section">
   <div class="page-width">
     <div class="image-with-text {% if section.settings.reverse %}image-with-text--reverse{% endif %}">
-      <div class="image-with-text__media">
+      <div class="image-with-text__media {% if section.settings.image == blank %}image-with-text__media--illustration{% endif %}">
         {%- if section.settings.image != blank -%}
           {{ section.settings.image | image_url: width: 900 | image_tag:
             width: 900,
@@ -10,7 +10,7 @@
             sizes: '(min-width: 860px) 45vw, 100vw'
           }}
         {%- else -%}
-          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          <img src="{{ 'illustration-lying-cow.png' | asset_url }}" alt="" width="1303" height="550" loading="lazy">
         {%- endif -%}
       </div>
       <div class="image-with-text__content">
